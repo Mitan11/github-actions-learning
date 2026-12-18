@@ -1,0 +1,47 @@
+
+name: Multiple Jobs Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+
+  test:
+    name: Test Application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run test message
+        run: echo "Testing application..."
+
+      - name: Test completed
+        run: echo "All tests passed!"
+
+  build:
+    name: Build Application
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Build message
+        run: echo "Building application..."
+
+      - name: Build completed
+        run: echo "Build successful!"
+
+  deploy:
+    name: Deploy Application
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy message
+        run: echo "Deploying application..."
+
+      - name: Deployment completed
+        run: echo "Deployment successful!"
