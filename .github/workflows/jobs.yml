@@ -1,7 +1,13 @@
-name: validate files
+name: job test
 
 on:
-    push:
+#     push:
+#     workflow_dispatch:
+
+    workflow_run:
+        workflows: [validate files]
+        types:
+            - completed
 
 jobs:
     validate-html:
